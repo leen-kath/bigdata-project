@@ -1,0 +1,9 @@
+.*
+!.gitignore
+!.python-version
+!.gitkeep
+__pycache__/
+*.csv
+*.parquet
+*.duckdb
+*.env
