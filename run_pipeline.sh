@@ -8,7 +8,9 @@ cd "$(dirname "$0")"
 START=${1:-1}
 
 # Onyxia credentials expire: take the fresh ones from the AWS profile
-eval "$(aws configure export-credentials --profile default --format env)"
+if command -v aws >/dev/null 2>&1 && aws configure list --profile default >/dev/null 2>&1; then
+  eval "$(aws configure export-credentials --profile default --format env)"
+fi
 
 step() {
   local num=$1 name=$2; shift 2
