@@ -21,7 +21,7 @@ spec:
               ./run_pipeline.sh "$PIPELINE_START"
           env:
             - name: PIPELINE_START
-              value: "6"
+              value: "2"
             - name: KUBERNETES_NAMESPACE
               valueFrom:
                 fieldRef:
