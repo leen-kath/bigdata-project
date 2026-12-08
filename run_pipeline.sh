@@ -27,6 +27,7 @@ step 2 "Data quality report"        uv run python src/run_sql.py src/02_quality_
 step 3 "Silver (DuckDB)"            uv run python src/run_sql.py src/03_silver.sql
 step 4 "Gold star schema"           uv run python src/run_sql.py src/04_gold_model.sql
 step 5 "Gold answer tables"         uv run python src/run_sql.py src/05_gold_answers.sql
-step 6 "Independent verification"   uv run python src/06_verify.py
+step 6 "Gold model checks"          uv run python src/run_sql.py src/05b_model_check.sql
+step 7 "Independent verification"   uv run python src/06_verify.py
 
 echo "Pipeline finished at $(date '+%Y-%m-%d %H:%M:%S')"
