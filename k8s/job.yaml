@@ -1,0 +1,42 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: netflix-pipeline
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pipeline
+          image: python:3.13
+          command: ["bash", "-c"]
+          args:
+            - |
+              set -e
+              git clone https://github.com/leen-kath/bigdata-project.git /app
+              cd /app
+              pip install --quiet uv
+              ./run_pipeline.sh "$PIPELINE_START"
+          env:
+            - name: PIPELINE_START
+              value: "6"
+            - name: KUBERNETES_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          envFrom:
+            - configMapRef:
+                name: netflix-s3-config
+            - secretRef:
+                name: netflix-s3-credentials
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+              ephemeral-storage: 1Gi
+            limits:
+              cpu: 500m
+              memory: 1Gi
+              ephemeral-storage: 2Gi
